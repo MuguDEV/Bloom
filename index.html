@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Track your mood, habits, and wellness journey with AI-powered insights. Bloom helps you build healthy habits and achieve your wellness goals.">
+    <meta name="keywords" content="wellness app, mood tracker, habit tracker, AI wellness, mental health, self-care, mindfulness">
+    <meta name="author" content="Bloom Wellness">
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Bloom - Your Personal Wellness AI Companion">
+    <meta property="og:description" content="Track your mood, habits, and wellness journey with AI-powered insights.">
+    <meta property="og:image" content="/assets/og-image.jpg">
+    
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Bloom - Your Personal Wellness AI Companion">
+    <meta name="twitter:description" content="Track your mood, habits, and wellness journey with AI-powered insights.">
+    
+    <!-- Theme Color -->
+    <meta name="theme-color" content="#2d5c3e">
+    <meta name="msapplication-TileColor" content="#2d5c3e">
+    
+    <title>Bloom - Your Personal Wellness AI Companion</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    
+    <!-- CRITICAL: Theme must load FIRST in head, synchronously (Bug #1 fix) -->
+    <script src="js/core/theme.js"></script>
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/widgets.css">
+    <link rel="stylesheet" href="css/enhancements.css">
+    <link rel="stylesheet" href="css/advanced-features.css">
+    <link rel="stylesheet" href="css/garden.css">
+    
+    <!-- Preload critical resources -->
+    <link rel="preload" href="css/base.css" as="style">
+    <link rel="preload" href="js/core/theme.js" as="script">
+</head>
+    <!-- Preload critical resources -->
+    <link rel="preload" href="css/base.css" as="style">
+    <link rel="preload" href="js/core/theme.js" as="script">
+</head>
+<body>
+    <!-- Loader (Bug #2 fix - controlled by JS) -->
+    <div id="loader">
+        <div class="loader-flower">
+            <svg viewBox="0 0 100 100">
+                <ellipse class="petal" cx="50" cy="20" rx="15" ry="25" transform="rotate(0 50 50)"/>
+                <ellipse class="petal" cx="50" cy="20" rx="15" ry="25" transform="rotate(60 50 50)"/>
+                <ellipse class="petal" cx="50" cy="20" rx="15" ry="25" transform="rotate(120 50 50)"/>
+                <ellipse class="petal" cx="50" cy="20" rx="15" ry="25" transform="rotate(180 50 50)"/>
+                <ellipse class="petal" cx="50" cy="20" rx="15" ry="25" transform="rotate(240 50 50)"/>
+                <ellipse class="petal" cx="50" cy="20" rx="15" ry="25" transform="rotate(300 50 50)"/>
+                <circle cx="50" cy="50" r="10" fill="#d4956a"/>
+            </svg>
+        </div>
+    </div>
+
+    <canvas id="confetti-canvas"></canvas>
+
+    <!-- Header -->
+    <header>
+        <div class="header-content">
+            <h1>🌸 Bloom</h1>
+            <div class="streak-badge" id="streakBadge">🔥 0 days</div>
+        </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-tabs">
+            <button class="tab-btn active" data-tab="today" aria-label="Today tab">Today</button>
+            <button class="tab-btn" data-tab="snacks" aria-label="AI Snack Advisor tab">Snacks 🍎</button>
+            <button class="tab-btn" data-tab="meals" aria-label="AI Meal Planner tab">Meals 🥗</button>
+            <button class="tab-btn" data-tab="coach" aria-label="AI Mood Coach tab">Coach 💬</button>
+            <button class="tab-btn" data-tab="dashboard" aria-label="Dashboard tab">Dashboard 📊</button>
+            <button class="tab-btn" data-tab="garden" aria-label="Garden tab">Garden 🌱</button>
+            <button class="tab-btn" data-tab="history" aria-label="History tab">History 📅</button>
+            <button class="tab-btn" data-tab="achievements" aria-label="Achievements tab">Achievements 🏆</button>
+            <button class="tab-btn" data-tab="profile" aria-label="Profile and Settings tab">Settings ⚙️</button>
+        </div>
+    </nav>
+
+    <!-- Main Content Area -->
+    <main>
+        <!-- Tab containers will be populated by feature modules -->
+        <div class="tab-content active" id="today"></div>
+        <div class="tab-content" id="snacks"></div>
+        <div class="tab-content" id="meals"></div>
+        <div class="tab-content" id="coach"></div>
+        <div class="tab-content" id="dashboard"></div>
+        <div class="tab-content" id="garden"></div>
+        <div class="tab-content" id="history"></div>
+        <div class="tab-content" id="achievements"></div>
+        <div class="tab-content" id="profile"></div>
+    </main>
+
+    <!-- Confirm Modal -->
+    <div class="modal" id="confirmModal" role="dialog" aria-labelledby="modalMessage">
+        <div class="modal-content">
+            <h2>Confirm Action</h2>
+            <p id="modalMessage"></p>
+            <div class="modal-buttons">
+                <button class="btn btn-secondary" id="modalCancel">Cancel</button>
+                <button class="btn btn-danger" id="modalConfirm">Confirm</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Core scripts (order matters) -->
+    <script src="js/core/storage.js"></script>
+    <script src="js/core/state.js"></script>
+    <script src="js/core/utils.js"></script>
+    <script src="js/core/api.js"></script>
+    <script src="js/core/performance.js"></script>
+    <script src="js/core/accessibility.js"></script>
+    <script src="js/core/seo.js"></script>
+    
+    <!-- UI Components -->
+    <script src="js/ui/skeleton.js"></script>
+    <script src="js/ui/microInteractions.js"></script>
+    <script src="js/ui/accordion.js"></script>
+    <script src="js/ui/notificationCenter.js"></script>
+    <script src="js/ui/fab.js"></script>
+    
+    <!-- Widget modules -->
+    <script src="js/widgets/sleepTracker.js"></script>
+    <script src="js/widgets/breathingExercise.js"></script>
+    
+    <!-- Garden modules -->
+    <script src="js/garden/gardenState.js"></script>
+    <script src="js/garden/plantCatalog.js"></script>
+    <script src="js/garden/growthEngine.js"></script>
+    <script src="js/garden/canvasRenderer.js"></script>
+    
+    <!-- Feature modules -->
+    <script src="js/features/search.js"></script>
+    <script src="js/features/commandPalette.js"></script>
+    <script src="js/features/onboarding.js"></script>
+    <script src="js/features/today.js"></script>
+    <script src="js/features/dashboard.js"></script>
+    <script src="js/features/snacks.js"></script>
+    <script src="js/features/meals.js"></script>
+    <script src="js/features/coach.js"></script>
+    <script src="js/features/history.js"></script>
+    <script src="js/features/achievements.js"></script>
+    <script src="js/features/profile.js"></script>
+    <script src="js/features/garden.js"></script>
+    
+    <!-- Main app initialization -->
+    <script src="js/app.js"></script>
+</body>
+</html>
