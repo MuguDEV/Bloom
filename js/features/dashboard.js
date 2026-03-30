@@ -83,11 +83,10 @@ const DashboardModule = (() => {
     if (!summaryBtn) return;
 
     summaryBtn.addEventListener('click', async () => {
-      const apiKey = localStorage.getItem('bloom_groq_key');
+      // API key check removed - using default key if user hasn't set one
       
-      if (!apiKey) {
-        showAPIKeyBanner();
-        showToast('Weekly Summary requires an API key');
+      if (logs.length === 0) {
+        showToast('No data yet. Track for a few days first!');
         return;
       }
 

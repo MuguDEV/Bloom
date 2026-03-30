@@ -66,13 +66,7 @@ const MealsModule = (() => {
     const generateBtn = document.getElementById('generateMealBtn');
     if (generateBtn) {
       generateBtn.addEventListener('click', async () => {
-        const apiKey = localStorage.getItem('bloom_groq_key');
-        
-        if (!apiKey) {
-          showAPIKeyBanner();
-          showToast('AI Meal Planner requires an API key');
-          return;
-        }
+        // API key check removed - using default key if user hasn't set one
         
         const days = document.getElementById('mealDays').value;
         const diet = document.getElementById('mealDiet').value;

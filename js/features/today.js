@@ -400,18 +400,7 @@ const TodayModule = (() => {
     const getAiTipBtn = document.getElementById('getAiTipBtn');
     if (getAiTipBtn) {
       getAiTipBtn.addEventListener('click', async () => {
-        const apiKey = localStorage.getItem('bloom_groq_key');
-        
-        // Check for API key first
-        if (!apiKey) {
-          showAPIKeyBanner();
-          window.AppState.todayData.aiTip = getFallbackTip();
-          const tipContainer = document.getElementById('aiTipContainer');
-          if (tipContainer) {
-            tipContainer.innerHTML = `<div class="ai-tip-box">${window.AppState.todayData.aiTip}</div>`;
-          }
-          return;
-        }
+        // API key check removed - using default key if user hasn't set one
         
         // Check cache first (24h)
         const today = new Date().toISOString().split('T')[0];

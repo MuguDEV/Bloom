@@ -100,14 +100,7 @@ const SnacksModule = (() => {
     const askSnackBtn = document.getElementById('askSnackBtn');
     if (askSnackBtn) {
       askSnackBtn.addEventListener('click', async () => {
-        const apiKey = localStorage.getItem('bloom_groq_key');
-        
-        if (!apiKey) {
-          showAPIKeyBanner();
-          currentSnacks = fallbackSnacks.slice(0, 4);
-          renderSnacks(currentSnacks);
-          return;
-        }
+        // API key check removed - using default key if user hasn't set one
         
         askSnackBtn.disabled = true;
         askSnackBtn.textContent = 'Asking AI...';

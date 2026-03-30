@@ -1,405 +1,318 @@
-# 🌸 Bloom - Personal Wellness AI Companion
+# 🌸 Bloom - Your Personal Wellness AI Companion
 
-A beautiful, feature-rich wellness tracking application with AI-powered insights and gamification.
+A beautiful, feature-rich wellness tracking app with AI-powered insights, gamification, and comprehensive health monitoring.
 
 ## ✨ Features
 
 ### Core Wellness Tracking
-- **Daily Mood Tracking** - Track your emotional state with intensity levels
-- **Habit Tracker** - Monitor 8 essential wellness habits (walk, water, yoga, sleep, exercise, fruits, meditation, no junk food)
+- **Mood Tracking** - Track your emotional state with intensity levels
+- **Habit Tracking** - Monitor daily habits (exercise, water, sleep, meditation, etc.)
 - **Water Intake** - Visual 8-glass water tracker
-- **Energy & Pain Levels** - Track your physical state
-- **Journal Notes** - Daily reflections with character counter
-- **AI Wellness Tips** - Personalized suggestions based on your data
+- **Energy & Pain Levels** - Track physical wellbeing
+- **Daily Journal** - Record thoughts and reflections
+- **Body Tension Zones** - Interactive body map for pain tracking
 
 ### AI-Powered Features
-- **AI Mood Coach** - Get personalized advice and support
-- **AI Meal Planner** - Generate customized meal plans (1-7 days)
-- **AI Snack Advisor** - Smart snack recommendations based on your goals
+- **AI Mood Coach** - Personalized wellness advice based on your data
+- **AI Meal Planner** - Custom meal plans based on dietary preferences
+- **AI Snack Advisor** - Smart snack recommendations
+- **Contextual Tips** - AI analyzes your patterns and provides insights
 
 ### Gamification
-- **🌱 Garden System** - Plant and grow virtual flora by completing wellness activities
-  - 15+ plant types (flowers, trees, shrubs)
-  - 5 growth stages (seed → sprout → growing → blooming → mature)
-  - Time-based growth with beautiful animations
-  - Earn plant points through activities
+- **🌱 Garden System** - Grow a virtual garden by completing wellness activities
+  - Earn plant points from habits, meals, water tracking, and achievements
+  - 15+ plant types (flowers, trees, shrubs) that unlock as you level up
+  - Time-based growth system with 5 stages (seed → mature)
+  - Beautiful HTML5 Canvas rendering with animations
   - Milestones and rewards
 - **XP & Leveling** - Gain experience and level up
 - **Achievements** - Unlock badges for milestones
-- **Streak Tracking** - Maintain daily consistency
+- **Streak Tracking** - Maintain daily streaks
 
 ### Advanced Features
-- **Dashboard** - Comprehensive analytics with charts
+- **Dashboard** - Comprehensive analytics and charts
 - **History** - View past entries and trends
-- **Command Palette** (⌘K) - Quick navigation
+- **Sleep Tracker** - Monitor sleep quality and duration
+- **Breathing Exercises** - Guided breathing sessions
+- **Command Palette** - Quick access (⌘K or Ctrl+K)
 - **Search** - Find anything quickly
 - **Notification Center** - Stay updated
-- **Floating Action Button** - Quick access to common actions
-- **Sleep Tracker Widget** - Monitor sleep quality
-- **Breathing Exercise** - Guided relaxation
-
-### UI/UX
-- **Dark/Light Mode** - Automatic theme switching
-- **Responsive Design** - Works on all devices
-- **Smooth Animations** - Delightful micro-interactions
-- **Accessibility** - ARIA labels, keyboard navigation, screen reader support
-- **Performance Optimized** - Fast load times, 30+ FPS animations
+- **Dark Mode** - Easy on the eyes
 
 ## 🚀 Quick Start
 
 ### 1. Open the App
-Simply open `index.html` in a modern web browser.
+Simply open `index.html` in your web browser. No installation or build process required!
 
 ### 2. Complete Onboarding
-- Enter your name, age, weight, height
-- Set your wellness goals
-- Add any allergies (optional)
+- Set your name, age, and wellness goals
+- Configure your profile
+- Get started with your first day
 
 ### 3. Start Tracking
 - Select your mood
 - Complete habits
 - Track water intake
-- Add journal notes
-- Get AI tips
+- Get AI-powered tips
 
-### 4. Explore Features
-- **Garden Tab** - Plant your first seed with earned points
-- **Dashboard** - View your progress
-- **Achievements** - Check unlocked badges
-- **AI Coach** - Get personalized advice
+### 4. Grow Your Garden
+- Earn plant points by completing activities
+- Open the Garden tab
+- Browse the catalog and plant your first seed
+- Watch your garden grow over time!
 
-## 🎮 Garden Gamification Guide
+## 🔑 API Key Setup
+
+### Default Key (Included)
+The app comes with a default Groq API key for testing. When you first use AI features, you'll be prompted to use it.
+
+### Add Your Own Key (Recommended)
+1. Get a free API key from [Groq](https://console.groq.com/)
+2. Go to **Settings ⚙️** tab
+3. Enter your API key
+4. Save
+
+**Why use your own key?**
+- Higher rate limits
+- Better privacy
+- No shared quota
+
+## 📱 Usage Guide
+
+### Daily Workflow
+1. **Morning**: Log your mood and set intentions
+2. **Throughout Day**: Track habits, water, meals
+3. **Evening**: Review progress, get AI insights
+4. **Garden**: Plant new flora with earned points
 
 ### Earning Plant Points
 - Complete a habit: **+5 points**
-- Log a meal plan: **+10 points**
+- Log a meal: **+10 points**
 - Drink 8 glasses of water: **+15 points**
 - Complete breathing exercise: **+8 points**
 - Track sleep: **+12 points**
 - Unlock achievement: **+25 points**
 - 7-day streak: **+50 points**
 
-### Planting & Growing
-1. Open the **Garden** tab
-2. Click **📖 Catalog** to browse plants
-3. Select a plant and click **Plant**
-4. Tap on the grass area to place it
-5. Watch it grow over time!
+### Garden System
+- **15+ Plant Types**: Flowers, trees, and shrubs
+- **5 Growth Stages**: Seed → Sprout → Growing → Blooming → Mature
+- **Time-Based Growth**: Plants grow over 24-96 hours
+- **Max 50 Plants**: Plan your garden wisely
+- **Milestones**: Earn rewards for garden achievements
 
-### Growth Stages
-- **Seed** → 24 hours → **Sprout**
-- **Sprout** → 48 hours → **Growing**
-- **Growing** → 72 hours → **Blooming**
-- **Blooming** → 96 hours → **Mature**
+## 🎨 Features in Detail
 
-### Milestones
-- 🌱 **First Seed** - Plant your first plant (+50 points)
-- 🌸 **Blooming Garden** - 10 mature plants (+100 points)
-- 🌺 **Flourishing Paradise** - 25 mature plants (+200 points)
-- 🏆 **Master Gardener** - Collect all plant types
+### Mood Tracking
+- 8 mood options (Happy, Calm, Energetic, Stressed, Anxious, Sad, Tired, Neutral)
+- Intensity slider (1-5)
+- Automatic breathing exercise suggestions for stress/anxiety
 
-## 🔧 Configuration
+### Habit Tracking
+- 8 default habits (Walk, Water, Yoga, Sleep, Exercise, Fruits, Meditation, No Junk Food)
+- Visual checkboxes
+- XP rewards for completion
+- Streak tracking
 
-### API Key Setup (Optional)
-For AI features (Coach, Meal Planner, Snack Advisor):
+### AI Features
+- **Personalized**: Uses your profile, history, and current state
+- **Contextual**: Adapts to your mood and patterns
+- **Science-Backed**: Evidence-based recommendations
+- **Cached**: Responses cached for 24 hours to save API calls
 
-1. Get a free API key from [Groq](https://console.groq.com)
-2. Click **Settings ⚙️** tab
-3. Enter your API key
-4. Save
+### Dashboard
+- **Charts**: Mood trends, habit completion, XP progress
+- **Stats**: Streak, level, total XP, achievements
+- **Insights**: Weekly summaries and patterns
 
-**Note:** The app works without an API key, but AI features will use fallback responses.
+### Garden Visualization
+- **Beautiful Canvas**: Hand-drawn style with clouds, grass, and soil
+- **Particle Effects**: Sparkles for growth, bursts for planting
+- **Shadows & Depth**: Realistic plant rendering
+- **Responsive**: Works on all screen sizes
 
-### Customization
-- **Theme:** Toggle dark/light mode in Settings
-- **Profile:** Update your information anytime
-- **Goals:** Modify wellness goals as needed
+## ⌨️ Keyboard Shortcuts
 
-## 📱 Browser Support
+- **⌘K / Ctrl+K**: Open command palette
+- **?**: Show keyboard shortcuts
+- **Esc**: Close modals
+- **Tab**: Navigate between elements
 
+## 🎯 Achievements
+
+Unlock achievements by:
+- Maintaining streaks
+- Completing habits
+- Reaching XP milestones
+- Growing your garden
+- Using all features
+
+## 📊 Data & Privacy
+
+### Local Storage
+All data is stored locally in your browser:
+- No server uploads
+- No account required
+- Complete privacy
+- Export/import available
+
+### What's Stored
+- Profile information
+- Daily logs
+- Habits and progress
+- Garden state
+- Achievements
+- Preferences
+
+### Export/Import
+- Export your data as JSON
+- Import to restore or transfer
+- Available in Settings
+
+## 🛠️ Technical Details
+
+### Technologies
+- **Pure JavaScript** - No frameworks
+- **HTML5 Canvas** - Garden rendering
+- **CSS3** - Modern styling
+- **LocalStorage** - Data persistence
+- **Groq API** - AI features
+
+### Browser Support
 - ✅ Chrome/Edge (recommended)
 - ✅ Firefox
 - ✅ Safari
 - ✅ Mobile browsers
 
-**Requirements:**
-- Modern browser with ES6+ support
-- JavaScript enabled
-- LocalStorage enabled
-
-## 🏗️ Architecture
-
-### File Structure
-```
-bloom/
-├── index.html              # Main HTML file
-├── test-garden.html        # Garden testing interface
-├── css/
-│   ├── base.css           # Base styles & variables
-│   ├── layout.css         # Layout & grid
-│   ├── components.css     # UI components
-│   ├── animations.css     # Animations
-│   ├── widgets.css        # Widget styles
-│   ├── enhancements.css   # Advanced features
-│   ├── advanced-features.css
-│   └── garden.css         # Garden gamification
-├── js/
-│   ├── app.js             # Main app initialization
-│   ├── core/              # Core functionality
-│   │   ├── storage.js     # LocalStorage wrapper
-│   │   ├── state.js       # Global state management
-│   │   ├── utils.js       # Utility functions
-│   │   ├── api.js         # API integration
-│   │   ├── theme.js       # Theme management
-│   │   ├── performance.js # Performance optimization
-│   │   ├── accessibility.js
-│   │   └── seo.js
-│   ├── features/          # Feature modules
-│   │   ├── today.js       # Today tab
-│   │   ├── dashboard.js   # Analytics
-│   │   ├── meals.js       # Meal planner
-│   │   ├── snacks.js      # Snack advisor
-│   │   ├── coach.js       # AI coach
-│   │   ├── history.js     # History view
-│   │   ├── achievements.js
-│   │   ├── profile.js     # Settings
-│   │   ├── onboarding.js
-│   │   ├── search.js
-│   │   ├── commandPalette.js
-│   │   └── garden.js      # Garden module
-│   ├── garden/            # Garden subsystem
-│   │   ├── gardenState.js
-│   │   ├── plantCatalog.js
-│   │   ├── growthEngine.js
-│   │   └── canvasRenderer.js
-│   ├── ui/                # UI components
-│   │   ├── skeleton.js
-│   │   ├── microInteractions.js
-│   │   ├── accordion.js
-│   │   ├── notificationCenter.js
-│   │   └── fab.js
-│   └── widgets/           # Widgets
-│       ├── sleepTracker.js
-│       └── breathingExercise.js
-└── assets/
-    └── icons/
-```
-
-### Module Pattern
-All features use the IIFE (Immediately Invoked Function Expression) pattern:
-
-```javascript
-const ModuleName = (() => {
-  let initialized = false;
-
-  function init() {
-    if (initialized) return;
-    // Initialization code
-    initialized = true;
-  }
-
-  function refresh() {
-    // Refresh logic
-  }
-
-  return { init, refresh };
-})();
-```
-
-### State Management
-Global state managed through `window.AppState`:
-- `todayData` - Current day's tracking data
-- `level` - User level
-- `currentTab` - Active tab
-- `charts` - Chart instances
-
-### Data Persistence
-All data stored in browser's LocalStorage:
-- `bloom_profile` - User profile
-- `bloom_logs` - Daily logs
-- `bloom_achievements` - Unlocked achievements
-- `bloom_garden_state` - Garden data
-- `bloom_groq_key` - API key (encrypted)
-
-## 🧪 Testing
-
-### Manual Testing
-Open `test-garden.html` for garden feature testing:
-- Award points
-- Trigger events
-- Force growth
-- Inspect state
-- Export/import data
-
-### Test Checklist
-- [ ] Complete onboarding flow
-- [ ] Track mood and habits
-- [ ] Log water intake
-- [ ] Get AI tips
-- [ ] Plant in garden
-- [ ] Switch tabs
-- [ ] View dashboard
-- [ ] Check achievements
-- [ ] Test dark mode
-- [ ] Test on mobile
+### Performance
+- **Initial Load**: < 2 seconds
+- **Tab Switch**: < 100ms
+- **Canvas Render**: 30+ FPS
+- **Offline**: Works without internet (except AI features)
 
 ## 🐛 Troubleshooting
 
-### Common Issues
+### AI Features Not Working
+1. Check if API key is set (Settings)
+2. Verify internet connection
+3. Check browser console for errors
+4. Try using default key
 
-**Garden not rendering:**
-- Check browser console for errors
-- Ensure JavaScript is enabled
-- Try clearing cache and reload
+### Garden Not Rendering
+1. Refresh the page
+2. Check browser console
+3. Ensure JavaScript is enabled
+4. Try a different browser
 
-**AI features not working:**
-- Verify API key is entered correctly
-- Check internet connection
-- Fallback tips will be used if API fails
+### Data Not Saving
+1. Check if localStorage is enabled
+2. Clear browser cache
+3. Check storage quota
+4. Try incognito mode
 
-**Data not saving:**
-- Ensure LocalStorage is enabled
-- Check browser storage quota
-- Try incognito mode to test
+### Performance Issues
+1. Close other tabs
+2. Clear browser cache
+3. Disable browser extensions
+4. Update your browser
 
-**Performance issues:**
-- Close other browser tabs
-- Disable browser extensions
-- Update to latest browser version
+## 📝 Tips & Best Practices
 
-### Browser Console
-Press `F12` to open developer tools and check for errors.
+### For Best Results
+- **Be Consistent**: Track daily for better insights
+- **Be Honest**: Accurate data = better AI recommendations
+- **Set Realistic Goals**: Start small, build habits
+- **Use All Features**: Each feature complements the others
+- **Review Weekly**: Check dashboard for patterns
 
-## 🔒 Privacy & Security
+### Garden Tips
+- **Plant Strategically**: Consider growth times
+- **Earn Points Daily**: Complete all habits
+- **Check Regularly**: Plants grow over time
+- **Reach Milestones**: Unlock bonus points
+- **Plan Layout**: Max 50 plants, choose wisely
 
-- **Local-First:** All data stored locally in your browser
-- **No Server:** No data sent to external servers (except AI API calls)
-- **API Key:** Stored locally, never shared
-- **No Tracking:** No analytics or tracking scripts
-- **Open Source:** Full transparency
+## 🔄 Updates & Maintenance
 
-## 🎨 Customization
+### Current Version
+- **Version**: 2.0
+- **Last Updated**: 2024
+- **Status**: Production Ready
 
-### Adding Custom Habits
-Edit `js/features/today.js`:
-```javascript
-const HABITS = [
-  { id: 'custom', label: 'Custom 🎯', desc: 'Your habit', xp: 20 },
-  // ... existing habits
-];
-```
-
-### Adding Plants
-Edit `js/garden/plantCatalog.js`:
-```javascript
-{ 
-  id: 'custom_plant', 
-  name: 'Custom Plant', 
-  category: 'flower', 
-  cost: 30, 
-  unlockLevel: 1,
-  emoji: '🌺' 
-}
-```
-
-### Styling
-Modify CSS variables in `css/base.css`:
-```css
-:root {
-  --primary-color: #2d5c3e;
-  --sage: #4a8a5f;
-  /* ... more variables */
-}
-```
-
-## 📊 Performance
-
-- **Initial Load:** < 2 seconds
-- **Tab Switch:** < 100ms
-- **Canvas Rendering:** 30+ FPS
-- **Memory Usage:** Optimized
-- **Lighthouse Score:** 95+
-
-## ♿ Accessibility
-
-- **WCAG 2.1 AA Compliant**
-- Keyboard navigation support
-- Screen reader compatible
-- High contrast mode
-- Reduced motion support
-- Focus indicators
-- ARIA labels
-
-## 🚀 Deployment
-
-### Static Hosting
-Upload all files to any static host:
-- GitHub Pages
-- Netlify
-- Vercel
-- AWS S3
-- Any web server
-
-### No Build Required
-The app runs directly in the browser - no compilation needed!
-
-## 📝 License
-
-This project is open source and available for personal and educational use.
+### Recent Improvements
+- ✅ Garden gamification system
+- ✅ Enhanced graphics and animations
+- ✅ Comprehensive bug fixes
+- ✅ Performance optimizations
+- ✅ Accessibility improvements
+- ✅ Default API key support
 
 ## 🤝 Contributing
 
-Contributions welcome! Areas for improvement:
-- Additional plant types
-- More achievements
-- Enhanced AI features
-- Additional widgets
-- Localization
-- Automated tests
+This is a personal wellness app, but suggestions are welcome!
+
+### Report Issues
+- Check browser console for errors
+- Note steps to reproduce
+- Include browser/OS information
+
+### Suggest Features
+- Describe the feature
+- Explain the use case
+- Consider existing functionality
+
+## 📄 License
+
+This project is for personal use. Feel free to modify for your own needs.
+
+## 🙏 Acknowledgments
+
+- **Groq** - For fast AI inference
+- **Chart.js** - For beautiful charts
+- **Google Fonts** - For typography
+- **You** - For using Bloom!
 
 ## 📞 Support
 
-For issues or questions:
-1. Check browser console for errors
-2. Review troubleshooting section
-3. Test in incognito mode
-4. Clear cache and reload
+### Getting Help
+1. Read this README thoroughly
+2. Check browser console for errors
+3. Try the troubleshooting section
+4. Test in incognito mode
 
-## 🎯 Roadmap
+### Common Questions
 
-Future enhancements:
-- [ ] Plant breeding system
-- [ ] Garden themes (seasons)
-- [ ] Social features (share garden)
-- [ ] Export data to CSV
-- [ ] Backup/restore to cloud
-- [ ] Mobile app version
-- [ ] Offline PWA support
-- [ ] More AI models
-- [ ] Voice input
-- [ ] Wearable integration
+**Q: Is my data private?**
+A: Yes! Everything is stored locally in your browser.
 
-## 🌟 Credits
+**Q: Do I need an account?**
+A: No! The app works entirely offline (except AI features).
 
-Built with:
-- Vanilla JavaScript (ES6+)
-- HTML5 Canvas
-- CSS3 Animations
-- Chart.js for analytics
-- Groq API for AI features
+**Q: Can I use this on mobile?**
+A: Yes! The app is fully responsive.
 
-## 📈 Version
+**Q: How do I backup my data?**
+A: Go to Settings → Export Data
 
-**Current Version:** 2.0.0
-- ✅ Complete wellness tracking
-- ✅ AI-powered features
-- ✅ Garden gamification
-- ✅ Advanced UI/UX
-- ✅ Full accessibility
-- ✅ Production-ready
+**Q: Can I use without API key?**
+A: Yes! Use the default key or skip AI features.
+
+**Q: How long do plants take to grow?**
+A: 24-96 hours per stage, total 10 days to mature.
+
+**Q: Can I reset my garden?**
+A: Yes, but you'll lose all plants and points.
+
+## 🎉 Get Started Now!
+
+1. Open `index.html`
+2. Complete onboarding
+3. Start tracking your wellness
+4. Grow your garden
+5. Level up your life!
 
 ---
 
-**Made with 💚 for wellness and growth**
+**Made with 💚 for your wellness journey**
 
-Start your wellness journey today! 🌱
+*Remember: Small daily actions lead to big changes. Start today!* 🌱

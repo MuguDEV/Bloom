@@ -1,5 +1,8 @@
 // API utilities for Groq integration
 
+// Default API key (always available as fallback)
+const DEFAULT_API_KEY = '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';
+
 // Two-model system for rate limit management
 const MODELS = {
   primary: 'meta-llama/llama-4-scout-17b-16e-instruct', // 30K TPM, 500K TPD
@@ -59,10 +62,16 @@ function updateLastCallTimestamp() {
 }
 
 async function callGroqAPI(messages, options = {}) {
-  const apiKey = localStorage.getItem('bloom_groq_key');
+  // Always use user's key if available, otherwise use default
+  const userKey = localStorage.getItem('bloom_groq_key');
+  const apiKey = userKey || DEFAULT_API_KEY;
   
-  if (!apiKey) {
-    throw new Error('API_KEY_MISSING');
+  // Show one-time info message if using default key
+  if (!userKey && !sessionStorage.getItem('bloom_default_key_info')) {
+    sessionStorage.setItem('bloom_default_key_info', 'true');
+    if (typeof showToast === 'function') {
+      showToast('ℹ️ Using default API key. Add your own in Settings for better performance.');
+    }
   }
 
   // Check rate limit
@@ -90,8 +99,6 @@ async function callGroqAPI(messages, options = {}) {
     });
 
     if (!response.ok) {
-      const errorData = await response.json().catch(() => ({}));
-      
       if (response.status === 401) {
         throw new Error('INVALID_API_KEY');
       } else if (response.status === 429) {
@@ -122,11 +129,10 @@ function buildSystemPrompt() {
   // Always get fresh profile data (Bug #7 fix)
   const profile = getProfile();
   const logs = getLogs().slice(-30);
-  const customHabits = getLS('bloom_custom_habits', []);
   const tipFeedback = getLS('bloom_tip_feedback', []);
   const streak = getStreak();
   const levelInfo = getLevelInfo();
-  const todayData = window.AppState.todayData;
+  const todayData = window.AppState?.todayData || {};
   
   const positivePatterns = tipFeedback.filter(f => f.helpful).map(f => f.type);
   const negativePatterns = tipFeedback.filter(f => !f.helpful).map(f => f.type);
@@ -141,10 +147,10 @@ USER PROFILE:
 - Current level: ${levelInfo.title} (Level ${levelInfo.level}), Streak: ${streak} days
 
 TODAY'S STATE:
-- Mood: ${todayData.mood} (intensity ${todayData.intensity}/5)
-- Energy: ${todayData.energy}/10, Pain: ${todayData.pain}/10
-- Habits completed: ${todayData.habits.join(', ') || 'none yet'}
-- Water: ${todayData.water}/8 glasses
+- Mood: ${todayData.mood || 'not set'} (intensity ${todayData.intensity || 0}/5)
+- Energy: ${todayData.energy || 0}/10, Pain: ${todayData.pain || 0}/10
+- Habits completed: ${(todayData.habits || []).join(', ') || 'none yet'}
+- Water: ${todayData.water || 0}/8 glasses
 - Body tension zones: ${(todayData.bodyZones || []).join(', ') || 'none'}
 - Journal: "${todayData.note || 'nothing written yet'}"
 
@@ -193,10 +199,14 @@ function getFallbackTip() {
 function showAPIKeyBanner() {
   if (sessionStorage.getItem('bloom_api_banner_shown')) return;
   
+  // Check if user has their own key
+  const hasUserKey = localStorage.getItem('bloom_groq_key');
+  if (hasUserKey) return; // Don't show banner if user has their own key
+  
   const banner = document.createElement('div');
   banner.className = 'api-key-banner';
   banner.innerHTML = `
-    <span>Add your free Groq API key in ⚙️ Settings to unlock AI features</span>
+    <span>💡 Using default API key. Add your own in ⚙️ Settings for unlimited access!</span>
     <button class="banner-close" aria-label="Close banner">✕</button>
   `;
   

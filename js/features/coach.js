@@ -106,18 +106,7 @@ const CoachModule = (() => {
   }
 
   async function sendMessage(userMessage) {
-    const apiKey = localStorage.getItem('bloom_groq_key');
-    
-    if (!apiKey) {
-      showAPIKeyBanner();
-      const fallbackResponses = [
-        "I'd love to help, but I need an API key to provide personalized guidance. Add your free Groq API key in Settings!",
-        "To give you the best wellness advice, please add your API key in Profile & Settings.",
-        "I'm here to support you! Just add your API key in Settings to unlock our conversation."
-      ];
-      addMessage('ai', fallbackResponses[Math.floor(Math.random() * fallbackResponses.length)]);
-      return;
-    }
+    // API key check removed - using default key if user hasn't set one
 
     // Add user message
     addMessage('user', userMessage);
